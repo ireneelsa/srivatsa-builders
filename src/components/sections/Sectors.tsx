@@ -14,6 +14,7 @@ import {
 import { sectors } from "@/data/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import { asset } from "@/lib/asset";
 
 const icons: Record<string, LucideIcon> = {
   Building2,
@@ -48,7 +49,7 @@ export default function Sectors() {
           <Reveal>
             <div className="relative h-full min-h-[320px] overflow-hidden rounded-card lg:min-h-full">
               <Image
-                src="/images/what-we-build.jpg"
+                src={asset("/images/what-we-build.jpg")}
                 alt="A Srivatsa building under way"
                 fill
                 sizes="(max-width: 1024px) 100vw, 34vw"

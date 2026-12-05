@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { projects } from "@/data/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import { asset } from "@/lib/asset";
 
 const featured = projects.filter((p) => p.featured);
 const alsoBuilt = projects.filter((p) => !p.featured);
@@ -114,7 +115,7 @@ export default function FeaturedProjects() {
                   >
                     <div className="relative aspect-[5/4] overflow-hidden rounded-card">
                       <Image
-                        src={p.image!}
+                        src={asset(p.image!)}
                         alt={p.title}
                         fill
                         sizes="(max-width: 640px) 88vw, (max-width: 1024px) 62vw, 44vw"

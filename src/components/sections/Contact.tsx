@@ -8,6 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 import Display from "@/components/ui/Display";
 import Eyebrow from "@/components/ui/Eyebrow";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { asset } from "@/lib/asset";
 
 const field =
   "w-full rounded-[10px] border border-line bg-paper px-3.5 py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-ink-mute/60 focus:border-ink min-h-[48px]";
@@ -38,7 +39,7 @@ export default function Contact() {
     <section id="contact" className="bg-paper pb-4 pt-section lg:pb-6">
       <div className="shell">
         <div className="relative overflow-hidden rounded-slab">
-          <Image src="/images/cta.jpg" alt="" fill sizes="100vw" className="object-cover" />
+          <Image src={asset("/images/cta.jpg")} alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-noir/82" />
 
           <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_26rem] lg:items-center lg:gap-16 lg:p-14">

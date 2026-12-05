@@ -10,6 +10,7 @@ import Reveal from "@/components/ui/Reveal";
 import Display from "@/components/ui/Display";
 import Eyebrow from "@/components/ui/Eyebrow";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { asset } from "@/lib/asset";
 
 const marks = [
   { icon: Users, title: "Three generations", body: "Same family signing since 1987" },
@@ -97,7 +98,7 @@ export default function Legacy() {
           <div ref={ref} className="relative aspect-[4/5] overflow-hidden rounded-slab lg:aspect-square">
             <motion.div style={{ y: reduced ? 0 : y }} className="absolute -inset-y-[8%] inset-x-0">
               <Image
-                src="/images/about.jpg"
+                src={asset("/images/about.jpg")}
                 alt="Site engineers reviewing drawings on a Srivatsa site"
                 fill
                 sizes="(max-width: 1024px) 100vw, 46vw"

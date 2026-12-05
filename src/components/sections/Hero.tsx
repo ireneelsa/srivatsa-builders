@@ -7,6 +7,7 @@ import { company, stats } from "@/data/site";
 import Counter from "@/components/ui/Counter";
 import MagneticButton from "@/components/ui/MagneticButton";
 import Display from "@/components/ui/Display";
+import { asset } from "@/lib/asset";
 
 /* ------------------------------------------------------------------
    PLACEHOLDER HERO — still yours to redo, but now in the right shape:
@@ -26,7 +27,7 @@ export default function Hero() {
         <div className="relative">
           <div className="relative overflow-hidden rounded-slab sm:aspect-[16/11] lg:aspect-[16/9]">
             <Image
-              src="/images/hero.jpg"
+              src={asset("/images/hero.jpg")}
               alt="A completed Srivatsa development"
               fill
               priority
