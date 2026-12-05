@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — white, minimal, one accent.
+
+   The page is white. Sections sit on it as rounded slabs in
+   off-white or near-black, so the white always shows at the
+   edges. That gutter is what makes the whole thing feel
+   expensive — restraint reads as money far better than
+   saturated colour does.
+
+   Exactly one accent (bronze gold) and it only ever appears on
+   the italic half of a headline, an eyebrow, an icon or a hair-
+   line. Nothing else is coloured.
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --paper:        #FFFFFF;  /* the page itself */
+  --shell:        #F7F6F2;  /* off-white slab */
+  --shell-deep:   #EFECE4;  /* inset fields, icon wells */
+  --noir:         #14130F;  /* dark slab */
+  --noir-soft:    #232119;
+
+  /* Text */
+  --ink:          #111110;
+  --ink-soft:     #4A4942;
+  --ink-mute:     #7A7970;
+  --on-dark:      #F6F4EE;
+  --on-dark-mute: #A9A79C;
+
+  /* The one accent */
+  --accent:       #9C7A35;  /* 4.6:1 on white */
+  --accent-soft:  #C7A75F;  /* for dark backgrounds */
+
+  /* Lines */
+  --line:         #E5E2D9;
+  --line-dark:    rgba(246, 244, 238, 0.14);
+
+  /* Geometry — generous radii, consistently applied */
+  --r-slab:  28px;
+  --r-card:  16px;
+  --r-chip:  999px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-shell: var(--shell);
+  --color-shell-deep: var(--shell-deep);
+  --color-noir: var(--noir);
+  --color-noir-soft: var(--noir-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-mute: var(--on-dark-mute);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+
+  --radius-slab: var(--r-slab);
+  --radius-card: var(--r-card);
+
+  --font-display: "Fraunces Variable";
+  --font-sans: "Inter Variable";
+
+  --spacing-section: 6.5rem;
+}
+
+/* ---- Base ---- */
+* { border-color: var(--line); }
+
+html {
+  /* 17px base. The 45-65 audience this is aimed at reports small
+     type as the single biggest barrier. */
+  font-size: 17px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (max-width: 640px) { html { font-size: 16.5px; } }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.021em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+::selection { background: var(--accent); color: #fff; }
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Layout ---- */
+.shell {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 1024px) { .shell { padding-inline: 2.25rem; } }
+
+/* A section rendered as a rounded slab floating on the white page.
+   The small side gutter is the whole trick. */
+.slab {
+  border-radius: var(--r-slab);
+  margin-inline: 0.625rem;
+  overflow: hidden;
+}
+@media (min-width: 1024px) { .slab { margin-inline: 0.875rem; } }
+
+/* ---- The signature headline ----
+   Roman first half, italic accent second half. One move, and it does
+   more for the page than any amount of colour would. */
+.display em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 350;
+}
+.display--dark em { color: var(--accent-soft); }
+
+/* ---- Eyebrow: a small dot, then spaced uppercase ---- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.eyebrow--dark { color: var(--accent-soft); }
+
+/* ---- Small parts ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  padding: 0.42rem 0.95rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  background: var(--paper);
+}
+.chip--dark {
+  border-color: var(--line-dark);
+  color: var(--on-dark-mute);
+  background: transparent;
+}
+
+.lift {
+  box-shadow:
+    0 1px 2px rgba(17, 17, 16, 0.04),
+    0 12px 32px -14px rgba(17, 17, 16, 0.16);
+}
+.lift-strong {
+  box-shadow:
+    0 2px 4px rgba(17, 17, 16, 0.05),
+    0 28px 64px -24px rgba(17, 17, 16, 0.34);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Hide the OS cursor only where the custom one is actually running */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-on,
+  body.custom-cursor-on * { cursor: none !important; }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 42s linear infinite; }
+.marquee-wrap:hover .animate-marquee { animation-play-state: paused; }
+
+/* ---- Hydration failsafe ----
+   If the client bundle never runs, Motion's server-rendered
+   opacity: 0.001 would leave the page looking blank. !important beats
+   an inline style, so this forces everything visible instead. */
+.hydration-failed [style*="opacity"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
