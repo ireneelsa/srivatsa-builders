@@ -66,7 +66,7 @@ export default function Ongoing() {
                 Every site photographed and reported to owners weekly on WhatsApp.
               </p>
               <div className="mt-6">
-                <MagneticButton href="#contact" variant="light" size="sm" cursor="view" className="w-full">
+                <MagneticButton href="#contact" variant="light" size="sm" className="w-full">
                   Book a site visit
                 </MagneticButton>
               </div>
@@ -79,7 +79,6 @@ export default function Ongoing() {
           {ongoing.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.08}>
               <article
-                data-cursor="view"
                 className={`group grid items-center gap-5 p-6 transition-colors duration-400 hover:bg-shell lg:grid-cols-[1.2fr_1fr_1.3fr_auto] lg:gap-8 lg:p-7 ${
                   i > 0 ? "border-t border-line" : ""
                 }`}

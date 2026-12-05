@@ -69,11 +69,11 @@ export default function Contact() {
               </Reveal>
               <Reveal delay={0.2}>
                 <div className="mt-9 flex flex-wrap gap-3">
-                  <MagneticButton href={company.phoneHref} variant="light" cursor="call">
+                  <MagneticButton href={company.phoneHref} variant="light">
                     <Phone className="h-4 w-4" strokeWidth={2} />
                     {company.phone}
                   </MagneticButton>
-                  <MagneticButton href={company.whatsapp} variant="ghost" cursor="hover">
+                  <MagneticButton href={company.whatsapp} variant="ghost">
                     <MessageCircle className="h-4 w-4" strokeWidth={2} />
                     WhatsApp
                   </MagneticButton>
@@ -136,7 +136,7 @@ export default function Contact() {
                       </div>
 
                       <div className="sm:col-span-2">
-                        <MagneticButton type="submit" variant="solid" cursor="hover" className="w-full">
+                        <MagneticButton type="submit" variant="solid" className="w-full">
                           Send enquiry
                         </MagneticButton>
                         <p className="mt-3 text-center text-[0.78rem] text-ink-mute">

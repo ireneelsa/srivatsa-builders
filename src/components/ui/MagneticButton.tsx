@@ -20,7 +20,6 @@ export default function MagneticButton({
   variant = "solid",
   size = "md",
   className = "",
-  cursor = "hover",
   strength = 6,
   type = "button",
 }: {
@@ -30,7 +29,6 @@ export default function MagneticButton({
   variant?: "solid" | "outline" | "light" | "ghost";
   size?: "sm" | "md";
   className?: string;
-  cursor?: string;
   strength?: number;
   type?: "button" | "submit";
 }) {
@@ -71,7 +69,6 @@ export default function MagneticButton({
     onMouseMove: handleMove,
     onMouseLeave: reset,
     style: { x, y },
-    "data-cursor": cursor,
     className: `group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-300 ${sizes[size]} ${styles[variant]} ${className}`,
   };
 

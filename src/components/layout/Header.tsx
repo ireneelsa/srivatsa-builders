@@ -28,7 +28,7 @@ export default function Header() {
         }`}
       >
         <div className="shell flex h-[72px] items-center justify-between">
-          <a href="#top" data-cursor="hover" className="group flex items-center gap-3">
+          <a href="#top" className="group flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-ink">
               <span className="font-display text-[1rem] leading-none text-paper">S</span>
             </span>
@@ -48,7 +48,6 @@ export default function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                data-cursor="hover"
                 className="group relative py-2 text-[0.88rem] text-ink-soft transition-colors hover:text-ink"
               >
                 {item.label}
@@ -60,21 +59,19 @@ export default function Header() {
           <div className="flex items-center gap-2.5">
             <a
               href={company.phoneHref}
-              data-cursor="call"
               className="hidden items-center gap-2 text-[0.88rem] font-medium text-ink transition-colors hover:text-accent md:flex"
             >
               <Phone className="h-4 w-4 text-accent" strokeWidth={2} />
               {company.phone}
             </a>
             <div className="hidden sm:block">
-              <MagneticButton href="#contact" variant="solid" size="sm" cursor="view">
+              <MagneticButton href="#contact" variant="solid" size="sm">
                 Book a Site Visit
               </MagneticButton>
             </div>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              data-cursor="hover"
               className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-shell xl:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.75} />

@@ -188,12 +188,6 @@ p { text-wrap: pretty; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Hide the OS cursor only where the custom one is actually running */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-on,
-  body.custom-cursor-on * { cursor: none !important; }
-}
-
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

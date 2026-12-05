@@ -74,7 +74,6 @@ export default function Sectors() {
               return (
                 <Reveal key={s.id} delay={i * 0.06} className="h-full">
                   <article
-                    data-cursor="hover"
                     className="group flex h-full flex-col rounded-card border border-line bg-paper p-6 transition-all duration-500 hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_1px_2px_rgba(17,17,16,0.04),0_14px_34px_-18px_rgba(17,17,16,0.22)]"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -113,7 +112,6 @@ export default function Sectors() {
             <Reveal delay={0.3} className="h-full">
               <a
                 href="#contact"
-                data-cursor="view"
                 className="group flex h-full flex-col justify-between rounded-card bg-ink p-6 text-on-dark transition-colors duration-500 hover:bg-noir-soft"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line-dark)] text-accent-soft transition-transform duration-500 group-hover:rotate-45">

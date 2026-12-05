@@ -54,7 +54,6 @@ function TiltCard({ children, index }: { children: React.ReactNode; index: numbe
         ref={ref}
         onMouseMove={move}
         onMouseLeave={reset}
-        data-cursor="hover"
         style={reduced ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
         className="group h-full rounded-card border border-line bg-paper p-7 transition-colors duration-500 hover:border-ink/18"
       >

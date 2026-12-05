@@ -36,7 +36,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href} data-cursor="hover" className="text-[0.9rem] transition-colors hover:text-on-dark">
+                <a href={n.href} className="text-[0.9rem] transition-colors hover:text-on-dark">
                   {n.label}
                 </a>
               </li>
@@ -51,7 +51,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {sectors.map((s) => (
               <li key={s.id}>
-                <a href="#sectors" data-cursor="hover" className="text-[0.9rem] transition-colors hover:text-on-dark">
+                <a href="#sectors" className="text-[0.9rem] transition-colors hover:text-on-dark">
                   {s.title}
                 </a>
               </li>
@@ -87,7 +87,7 @@ export default function Footer() {
           <p suppressHydrationWarning>
             © <Year fallback={2026} /> {company.nameFull}. All rights reserved.
           </p>
-          <a href="#top" data-cursor="hover" className="group flex items-center gap-2.5 transition-colors hover:text-on-dark">
+          <a href="#top" className="group flex items-center gap-2.5 transition-colors hover:text-on-dark">
             Back to top
             <span className="grid h-9 w-9 place-items-center rounded-full border border-[var(--line-dark)] transition-colors duration-400 group-hover:bg-paper group-hover:text-ink">
               <ArrowUp className="h-[0.9rem] w-[0.9rem] transition-transform duration-400 group-hover:-translate-y-0.5" strokeWidth={2} />

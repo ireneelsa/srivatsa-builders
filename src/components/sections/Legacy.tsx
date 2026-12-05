@@ -86,7 +86,7 @@ export default function Legacy() {
 
           <Reveal delay={0.32}>
             <div className="mt-10">
-              <MagneticButton href="#process" variant="outline" cursor="view">
+              <MagneticButton href="#process" variant="outline">
                 How we work
               </MagneticButton>
             </div>

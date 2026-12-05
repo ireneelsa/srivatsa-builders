@@ -46,7 +46,7 @@ export default function Testimonials() {
         </Reveal>
 
         <div className="mt-12 lg:mt-14">
-          <div className="overflow-hidden" ref={emblaRef} data-cursor="drag">
+          <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
               {testimonials.map((t) => (
                 <figure key={t.name} className="min-w-0 shrink-0 grow-0 basis-full">
@@ -84,7 +84,6 @@ export default function Testimonials() {
                     key={t.name}
                     onClick={() => embla?.scrollTo(i)}
                     aria-label={`Show testimonial from ${t.name}`}
-                    data-cursor="hover"
                     className="grid h-11 w-11 place-items-center"
                   >
                     <span
@@ -100,7 +99,6 @@ export default function Testimonials() {
                 <button
                   onClick={() => embla?.scrollPrev()}
                   aria-label="Previous testimonial"
-                  data-cursor="hover"
                   className="grid h-12 w-12 place-items-center rounded-full border border-[var(--line-dark)] text-on-dark transition-colors duration-300 hover:bg-paper hover:text-ink"
                 >
                   <ArrowLeft className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} />
@@ -108,7 +106,6 @@ export default function Testimonials() {
                 <button
                   onClick={() => embla?.scrollNext()}
                   aria-label="Next testimonial"
-                  data-cursor="hover"
                   className="grid h-12 w-12 place-items-center rounded-full border border-[var(--line-dark)] text-on-dark transition-colors duration-300 hover:bg-paper hover:text-ink"
                 >
                   <ArrowRight className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} />

@@ -83,11 +83,11 @@ export default function Hero() {
                 transition={{ duration: 0.75, delay: 0.3, ease }}
                 className="mt-9 flex flex-wrap items-center gap-3"
               >
-                <MagneticButton href="#projects" variant="light" cursor="view">
+                <MagneticButton href="#projects" variant="light">
                   Explore Our Work
                   <ArrowRight className="h-4 w-4" strokeWidth={2} />
                 </MagneticButton>
-                <MagneticButton href={company.phoneHref} variant="ghost" cursor="call">
+                <MagneticButton href={company.phoneHref} variant="ghost">
                   <Phone className="h-4 w-4" strokeWidth={2} />
                   {company.phone}
                 </MagneticButton>
@@ -131,7 +131,6 @@ export default function Hero() {
                 href="#ongoing"
                 variant="solid"
                 size="sm"
-                cursor="view"
                 className="mt-6 flex w-full"
               >
                 <Play className="h-3.5 w-3.5" strokeWidth={2.4} />

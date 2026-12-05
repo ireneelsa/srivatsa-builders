@@ -73,7 +73,6 @@ export default function FeaturedProjects() {
                 <button
                   onClick={() => embla?.scrollPrev()}
                   aria-label="Previous project"
-                  data-cursor="hover"
                   className="grid h-12 w-12 place-items-center rounded-full border border-[var(--line-dark)] text-on-dark transition-colors duration-300 hover:bg-paper hover:text-ink"
                 >
                   <ArrowLeft className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} />
@@ -81,7 +80,6 @@ export default function FeaturedProjects() {
                 <button
                   onClick={() => embla?.scrollNext()}
                   aria-label="Next project"
-                  data-cursor="hover"
                   className="grid h-12 w-12 place-items-center rounded-full border border-[var(--line-dark)] text-on-dark transition-colors duration-300 hover:bg-paper hover:text-ink"
                 >
                   <ArrowRight className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} />
@@ -101,7 +99,7 @@ export default function FeaturedProjects() {
           tabIndex={0}
           onKeyDown={onKeyDown}
         >
-          <div className="overflow-hidden" ref={emblaRef} data-cursor="drag">
+          <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
               {featured.map((p, i) => (
                 <div

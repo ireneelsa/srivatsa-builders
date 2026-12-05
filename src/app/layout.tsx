@@ -15,7 +15,6 @@ import "@fontsource-variable/inter";
 
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import Cursor from "@/components/ui/Cursor";
 import HydrationGuard from "@/components/providers/HydrationGuard";
 import { company } from "@/data/site";
 
@@ -75,7 +74,6 @@ export default function RootLayout({
         </a>
         <HydrationGuard />
         <SmoothScroll />
-        <Cursor />
         {children}
       </body>
     </html>
